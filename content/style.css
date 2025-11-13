@@ -1,0 +1,33 @@
+/* Use specific IDs to minimize conflicts */
+#qs-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.3); /* Semi-transparent black */
+    z-index: 2147483646; /* High z-index */
+    cursor: crosshair;
+    /* Add vendor prefixes if needed for older browser compatibility */
+    user-select: none; /* Prevent text selection on the overlay */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+#qs-selection {
+    position: absolute; /* Will be positioned by JS */
+    border: 1px dashed #FFF; /* White dashed border */
+    background-color: rgba(100, 149, 237, 0.1); /* Light cornflower blue, slightly transparent */
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5); /* Thin black outline for better visibility */
+    z-index: 2147483647; /* Above overlay */
+    pointer-events: none; /* Click through */
+    box-sizing: border-box; /* Border included in size */
+    display: none; /* Initially hidden */
+}
+
+#qs-overlay, #qs-selection {
+    max-width: 100vw;
+    max-height: 100vh;
+    overflow: hidden;
+}

@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Quick Snipper (Double Shift)",
+  "version": "2.0",
+  "description": "Press Shift twice quickly to capture screenshots. Saved to extension storage - no download popups!",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "unlimitedStorage",
+    "offscreen",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "scripts/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content/script.js"
+      ],
+      "css": [
+        "content/style.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "popup/options.html",
+  "action": {
+    "default_title": "Quick Snipper Options"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; worker-src 'self';"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "scripts/offscreen.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Quick Snipper</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+
+  <body>
+    <div class="top-bar">
+      <div class="branding">
+        <img
+          src="images/icon.jpg"
+          alt="Quick Snipper Icon"
+          class="plugin-icon"
+        />
+        <h1>Quick Snipper</h1>
+      </div>
+      <div class="top-controls">
+        <button id="refreshBtn" class="icon-btn" title="Refresh">refresh</button>
+        <button id="clearAllBtn" class="icon-btn danger" title="Clear All">clear all</button>
+      </div>
+    </div>
+
+    <div class="search-container">
+      <input
+        type="search"
+        id="search-bar"
+        placeholder="🔍 Search by text, URL, or describe what you're looking for..."
+      />
+    </div>
+
+    <div id="gallery"></div>
+
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <button class="modal-close" id="modal-close">×</button>
+        <div class="modal-body">
+          <div class="modal-image-container">
+            <img id="modal-image" src="" alt="Full size screenshot" />
+          </div>
+          <div class="modal-metadata">
+            <h3>Screenshot Details</h3>
+            <div class="metadata-item">
+              <strong>URL:</strong>
+              <a id="modal-url" href="" target="_blank"></a>
+            </div>
+            <div class="metadata-item">
+              <strong>Date:</strong>
+              <span id="modal-date"></span>
+            </div>
+            <div class="metadata-item" id="modal-ocr-container" style="display: none;">
+              <strong>Extracted Text:</strong>
+              <p id="modal-ocr" class="ocr-full-text"></p>
+            </div>
+            <div class="modal-actions">
+              <button id="modal-take-me" class="btn-primary">Take Me There 🚀</button>
+              <button id="modal-download" class="btn-secondary">Download</button>
+              <button id="modal-copy" class="btn-secondary">Copy</button>
+              <button id="modal-delete" class="btn-danger">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>

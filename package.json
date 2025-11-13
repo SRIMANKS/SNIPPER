@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@huggingface/transformers": "^3.7.6",
+    "tessaract": "^1.0.0",
+    "tesseract.js": "^6.0.1"
+  },
+  "devDependencies": {
+    "parcel": "^2.16.0"
+  }
+}
